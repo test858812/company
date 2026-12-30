@@ -8,8 +8,8 @@
 const $=s=>document.querySelector(s),root=$('#app'),main=$('main'),sheet=$('.sheet'),pics=JSON.parse($('#data').textContent)
 const img=k=>'<img draggable="false" alt="" src="'+pics[k]+'">',pos=(x,y,w,h)=>'left:'+x+'rem;top:'+y+'rem;width:'+w+'rem;height:'+h+'rem;',at=(k,x,y,w,h)=>'<div class="abs" style="'+pos(x,y,w,h)+'">'+img(k)+'</div>',btn=(a,t,c='',style='',label='')=>'<button data-a="'+a+'" class="'+c+'" style="'+style+'" '+(label?'aria-label="'+label+'"':'')+'>'+t+'</button>',hit=(a,label,...p)=>btn(a,'','abs',pos(...p),label),band=(k,h,buttons='')=>'<div class="rel" style="height:'+h+'rem">'+(k==='menu'?'<div style="height:100%;background:#e3efff">'+img(k).replace('<img ','<img style="clip-path:inset(135rem 0 0)" ')+'</div>':img(k))+buttons+'</div>',entry=(a,t,s='›')=>btn(a,t+'<small>'+s+'</small>','entry'),ok=(a,t)=>btn(a,t,'primary'),won=n=>n.toLocaleString('ko-KR')+'원'
 let page,stack=[],clock,notice,idx=0,hidden=false,tab=0,mine=false,recent=true,category=0,expanded=false,query='',amount='',recipient='',transactions=[],filterOpen=false
-const accounts=[['보통예금(IBK평생한가족통장)','000-000000-01-001',4034160],['IBK급여통장','000-000000-01-002',2880000],['여행 통장','000-000000-01-003',950000],['다른금융 보통예금','000-000000-01-004',720000]]
-const people=['김하늘','윤서준','이봄','주식회사 모의상점','박가을'],banks=['신한','하나','농축협','기업','신한'],days=['12.24','03.09','03.04','03.04','01.20']
+const accounts=[['보통예금(IBK평생한가족통장)','315-1444856-01-025',4034160],['IBK급여통장','315-0423200-51-002',2880000],['여행 통장','351-00532500-01-003',950000],['다른금융 보통예금','351-5532000-01-004',720000]]
+const people=['조현우','윤서준','이마텍스','주식회사 패브리온','김성순'],banks=['신한','하나','농축협','기업','신한'],days=['12.24','03.09','03.04','03.04','01.20']
 const types=['전체','입금','출금'],sorts=['최신순','과거순'],cats=['최근','조회','이체/출금','예적금','대출','카카드','외환']
 let f={m:1,start:'2026-12-01',end:'2026-12-31',kind:0,sort:0},draft={...f}
 function toast(t){clearTimeout(notice);$('#toast').textContent=t;notice=setTimeout(()=>$('#toast').textContent='',1750)}
