@@ -10,7 +10,7 @@ const img=k=>'<img draggable="false" alt="" src="'+pics[k]+'">',pos=(x,y,w,h)=>'
 let page,stack=[],clock,notice,idx=0,hidden=false,tab=0,mine=false,recent=true,category=0,expanded=false,query='',amount='',recipient='',transactions=[],filterOpen=false
 const accounts=[['보통예금(IBK평생한가족통장)','000-000000-01-001',4034160],['IBK급여통장','000-000000-01-002',2880000],['여행 통장','000-000000-01-003',950000],['다른금융 보통예금','000-000000-01-004',720000]]
 const people=['김하늘','윤서준','이봄','주식회사 모의상점','박가을'],banks=['신한','하나','농축협','기업','신한'],days=['12.24','03.09','03.04','03.04','01.20']
-const types=['전체','입금','출금'],sorts=['최신순','과거순'],cats=['최근','조회','이체/출금','예적금','대출','카드','외환']
+const types=['전체','입금','출금'],sorts=['최신순','과거순'],cats=['최근','조회','이체/출금','예적금','대출','카카드','외환']
 let f={m:1,start:'2026-12-01',end:'2026-12-31',kind:0,sort:0},draft={...f}
 function toast(t){clearTimeout(notice);$('#toast').textContent=t;notice=setTimeout(()=>$('#toast').textContent='',1750)}
 function modal(title,html){sheet.innerHTML='<article role="dialog"><h3 class="row">'+title+btn('dismiss','×')+'</h3>'+html+'</article>'}
