@@ -45,7 +45,7 @@ function summary(){return (f.m?f.m+'개월':'직접입력')+' · '+types[f.kind]
 function options(k,arr){return '<div class="options">'+arr.map((v,i)=>btn(k+(k==='m'?v:i),k==='m'?v+'개월':v,draft[k]===(k==='m'?v:i)?'sel':'')).join('')+'</div>'}
 function panel(){return '<div class="fold">'+band('period',135)+options('m',[1,3,6,12])+'<div class="dates">'+['start','end'].map(k=>'<label class="date row">'+dot(draft[k])+'<div style="width:70rem;height:70rem">'+img('calendar')+'</div><input type="date" aria-label="'+(k==='start'?'시작일':'종료일')+'" data-date="'+k+'" value="'+draft[k]+'"></label>').join('~')+'</div>'+band('kind',153)+options('kind',types)+band('sort',153)+options('sort',sorts)+'<div class="pad">'+ok('apply','조회')+'</div></div>'}
 function rows(){
-let base=idx===0?[['2026-12-28','19:24','적금14001(23)',-700000],['2026-12-24','16:02',people[0],-5000000],['2026-12-24','16:00','(주)라인파이낸셜',4887547]],['2026-11-24','16:00','(주)라인파이낸셜',4957547]]:[] 
+let base=idx===0?[['2026-12-28','19:24','적금14001(23)',-700000],['2026-12-24','16:02',people[0],-5000000],['2026-12-24','16:00','(주)라인파이낸셜',4887547]]:[] 
 ['2026-12-24','16:02',people[0],-5000000],['2026-12-24','16:00','(주)라인파이낸셜',4087547]]:[]  
 for(let m=idx?12:11;m>=1;m--){let d='2026-'+String(m).padStart(2,'0');base.push([d+'-22','12:15','(주)라인파이낸셜',-(52000+m*2000)],[d+'-10','09:30','자동입금',4891654+idx*5000])}
 let balance=accounts[idx][2]
